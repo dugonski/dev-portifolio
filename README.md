@@ -1,29 +1,22 @@
 # dev-portifolio
 
-Portfólio de desenvolvedor de **Guilherme Dugonski** — elegante, espacial e animado com [GSAP](https://gsap.com).
+Portfólio de desenvolvedor de **Guilherme Dugonski** — a jornada do código, do terminal ao deploy, animada com [GSAP](https://gsap.com).
 
 **Site:** https://dugonski.github.io/dev-portifolio/
 
-## Seções
+> 🚧 Em reconstrução: por enquanto existe só a primeira tela.
 
-| Seção | O que acontece |
-|-------|----------------|
-| Loader | Nome revelado com contador de 0 a 100% |
-| Hero | Três cenas fixadas e trocadas pela rolagem (apresentação com card de código, stack orbitando, o que eu entrego) em volta de um buraco negro em canvas |
-| Sobre | Título revelado por linha (SplitText), texto digitado e contadores |
-| Stack | Fileiras infinitas de tecnologias que aceleram com a velocidade da rolagem, com filtro por categoria |
-| Trajetória | Linha do tempo de projetos e estudos com filtro animado (Flip) |
-| Projetos | Projeto em destaque + cards que trocam o destaque |
-| Contato | Cubo em wireframe girando com a rolagem |
+## Telas
 
-Extras: nav que muda de cor conforme o tema da seção, `prefers-reduced-motion` e layout mobile.
+| Tela | O que acontece |
+|------|----------------|
+| Terminal | Um terminal azul-escuro digita `git clone` (com barra de progresso), `npm run intro`, limpa a tela e escreve o nome em destaque, seguido de uma ficha no estilo neofetch. Barra de status estilo tmux com relógio. `Esc` pula a animação. |
 
 ## Stack
 
 - HTML, CSS e JavaScript puros — sem etapa de build
-- GSAP 3.13: `ScrollTrigger`, `ScrollToPlugin`, `SplitText`, `TextPlugin`, `Flip` (em `assets/vendor/gsap`)
-- Ícones do [Simple Icons](https://simpleicons.org) (CC0)
-- Fontes self-hosted: Cormorant Garamond, DM Sans e JetBrains Mono (SIL Open Font License)
+- GSAP 3.13 (em `assets/vendor/gsap`)
+- Fonte self-hosted: JetBrains Mono (SIL Open Font License)
 
 ## Estrutura
 
@@ -32,10 +25,7 @@ index.html
 assets/
   css/style.css
   fonts/
-  js/
-    icons.js      # paths SVG dos ícones de tecnologias
-    blackhole.js  # buraco negro animado em canvas
-    main.js       # cenas, seções e rolagem
+  js/main.js       # roteiro do terminal
   vendor/gsap/
 .github/workflows/deploy.yml
 ```
@@ -50,9 +40,9 @@ Abra http://localhost:8000.
 
 ## Editando o conteúdo
 
-- **Textos e trajetória:** `index.html`
-- **Tecnologias e projetos:** objetos `TECH` e `PROJECTS` no topo de `assets/js/main.js`
-- **Cores:** variáveis em `:root` no topo de `assets/css/style.css` (ex.: troque `--accent` para mudar o acento)
+- **Informações do terminal:** objeto `PROFILE` no topo de `assets/js/main.js`
+- **Roteiro de comandos:** função `run()` em `assets/js/main.js`
+- **Cores:** variáveis em `:root` no topo de `assets/css/style.css`
 
 ## Deploy
 
