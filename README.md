@@ -1,32 +1,27 @@
 # dev-portifolio
 
-Portfólio de desenvolvedor de **Guilherme Dugonski** — uma viagem espacial guiada pela rolagem, construída com [GSAP](https://gsap.com) e seus plugins.
+Portfólio de desenvolvedor de **Guilherme Dugonski** — simples, espacial e em pixel art, animado com [GSAP](https://gsap.com).
 
 **Site:** https://dugonski.github.io/dev-portifolio/
 
-## A experiência
+## Seções
 
-Cada seção é uma etapa da missão, com uma interação de scroll própria:
+| Seção | O que acontece |
+|-------|----------------|
+| Hero | `olá, mundo!` digitado, astronauta e planeta em pixel art flutuando em passos |
+| Sobre | Ficha de personagem (lvl, classe, barras de atributo) e caixa de diálogo estilo RPG digitada ao rolar |
+| Inventário | Suas ferramentas dev como itens de jogo, com filtro animado (Flip) e descrição do item selecionado |
+| Missões | Projetos como quests, com os ícones das linguagens usadas |
+| Contato | Foguete que decola conforme a rolagem |
 
-| # | Seção | Experiência | Plugins |
-|---|-------|-------------|---------|
-| — | Preloader | Boot log de terminal com contagem até a ignição | `CustomEase` |
-| 00 | Lançamento | `whoami` digitado, título se desfaz e o campo de estrelas entra em dobra | `ScrollTrigger` (pin + scrub), `SplitText`, `TextPlugin` |
-| 01 | Sobre | Editor `about.ts` digitado linha a linha pela rolagem | `ScrollTrigger`, `SplitText` |
-| 02 | Skills | O stack vira um mapa estelar; tooltip em formato JSON | `DrawSVGPlugin`, `ScrambleTextPlugin` |
-| 03 | Projetos | Scroll horizontal por cards em formato de repositório, com `git clone` copiável | `ScrollTrigger` (`containerAnimation`) |
-| 04 | Jornada | `git log --graph`: foguete percorre a rota passando pelos commits | `MotionPathPlugin`, `DrawSVGPlugin` |
-| 05 | Contato | Letras emergem de um buraco negro e um `git commit` é digitado no terminal | `SplitText`, `TextPlugin`, `Observer` |
-
-Global: `ScrollSmoother` (smooth scroll), `ScrollToPlugin`, cursor customizado, botões magnéticos, status bar estilo editor (branch, arquivo da seção atual e distância percorrida até a Lua) e campo de estrelas em canvas que acelera com a velocidade da rolagem.
-
-Respeita `prefers-reduced-motion` e tem layouts específicos para mobile.
+Extras: céu de estrelas pixelado em canvas com parallax por camadas, barra de XP que mostra o progresso da rolagem, movimentos "travados" em múltiplos de 4px para manter o visual 8-bit, `prefers-reduced-motion` e layout mobile.
 
 ## Stack
 
 - HTML, CSS e JavaScript puros — sem etapa de build
-- GSAP 3.13 (todos os plugins são gratuitos desde a 3.13), versionado em `assets/vendor/gsap`
-- Fontes self-hosted: Unbounded, Space Grotesk e JetBrains Mono (SIL Open Font License)
+- GSAP 3.13: `ScrollTrigger`, `ScrollToPlugin`, `TextPlugin`, `Flip` (em `assets/vendor/gsap`)
+- Sprites em pixel art desenhados como mapas de caracteres e renderizados em SVG (`shape-rendering: crispEdges`)
+- Fontes self-hosted: Pixelify Sans, Silkscreen e Space Grotesk (SIL Open Font License)
 
 ## Estrutura
 
@@ -36,10 +31,9 @@ assets/
   css/style.css
   fonts/
   js/
-    core.js            # plugins, smoother, cursor, nav, HUD
-    starfield.js       # campo de estrelas em canvas
-    main.js            # preloader e orquestração das cenas
-    scenes/            # uma cena por seção
+    sprites.js   # mapas de pixels + paletas de cada sprite
+    pixel.js     # renderizador de sprites e céu pixelado
+    main.js      # inventário, animações e rolagem
   vendor/gsap/
 .github/workflows/deploy.yml
 ```
@@ -54,9 +48,9 @@ Abra http://localhost:8000.
 
 ## Editando o conteúdo
 
-- **Textos, código do editor, projetos e jornada:** `index.html`
-- **Boot log do preloader:** array `BOOT` em `assets/js/main.js`
-- **Skills da constelação:** array `SKILLS` em `assets/js/scenes/constellation.js`
+- **Textos e projetos:** `index.html`
+- **Ferramentas do inventário:** array `TOOLS` em `assets/js/main.js` (o `id` é o nome do sprite)
+- **Sprites:** `assets/js/sprites.js` — cada caractere é um pixel, `.` é transparente e a `palette` define as cores
 - **Cores:** variáveis em `:root` no topo de `assets/css/style.css`
 
 ## Deploy

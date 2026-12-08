@@ -4,347 +4,205 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Guilherme Dugonski — Desenvolvedor</title>
-  <meta name="description" content="Portfólio de Guilherme Dugonski, desenvolvedor em Curitiba. Uma viagem espacial guiada pela rolagem." />
-  <meta name="theme-color" content="#030712" />
+  <meta name="description" content="Portfólio de Guilherme Dugonski, desenvolvedor em Curitiba. Pixel art, espaço e código." />
+  <meta name="theme-color" content="#0b1226" />
   <meta property="og:title" content="Guilherme Dugonski — Desenvolvedor" />
-  <meta property="og:description" content="Uma viagem espacial guiada pela rolagem." />
+  <meta property="og:description" content="Pixel art, espaço e código." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b1d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='26' fill='%2360a5fa'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
-  <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2360a5fa' d='M2 0h1v1H2zM1 1h3v1H1zM0 2h5v1H0zM1 3h3v1H1zM2 4h1v1H2z'/%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-  <!-- ============ PRELOADER: boot log ============ -->
-  <div class="preloader" aria-hidden="true">
-    <pre class="boot"><code class="js-boot"></code></pre>
-    <div class="preloader__foot">
-      <span class="preloader__count"><span class="js-count">000</span>%</span>
-      <div class="preloader__bar"><span></span></div>
-    </div>
-  </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-  <!-- ============ CAMADAS FIXAS ============ -->
-  <canvas id="starfield" aria-hidden="true"></canvas>
-
-  <div class="cursor" aria-hidden="true">
-    <span class="cursor__dot"></span>
-    <span class="cursor__ring"><span class="cursor__label"></span></span>
+  <!-- barra de XP = progresso da rolagem -->
+  <div class="xp" aria-hidden="true">
+    <span class="xp__label">XP</span>
+    <div class="xp__bar"><span class="js-xp"></span></div>
+    <span class="xp__value js-xp-value">0%</span>
   </div>
 
   <header class="nav">
-    <a href="#launch" class="nav__logo" data-scroll-to aria-label="Início">
-      <span class="c-punc">&lt;</span>gd<span class="c-punc"> /&gt;</span>
+    <a class="nav__logo" href="#top" data-scroll-to aria-label="Início">
+      <span data-sprite="star" data-scale="4"></span>GD
     </a>
     <nav class="nav__links" aria-label="Seções">
-      <a href="#about" data-scroll-to><span>01</span><b data-scramble>sobre</b></a>
-      <a href="#constellation" data-scroll-to><span>02</span><b data-scramble>skills</b></a>
-      <a href="#missions" data-scroll-to><span>03</span><b data-scramble>projetos</b></a>
-      <a href="#trajectory" data-scroll-to><span>04</span><b data-scramble>jornada</b></a>
-      <a href="#contact" data-scroll-to><span>05</span><b data-scramble>contato</b></a>
+      <a href="#sobre" data-scroll-to>sobre</a>
+      <a href="#ferramentas" data-scroll-to>ferramentas</a>
+      <a href="#projetos" data-scroll-to>projetos</a>
+      <a href="#contato" data-scroll-to>contato</a>
     </nav>
-    <a class="nav__cta" href="https://github.com/dugonski" target="_blank" rel="noopener" data-magnetic>github ↗</a>
   </header>
 
-  <!-- status bar estilo editor -->
-  <div class="statusbar" aria-hidden="true">
-    <span class="statusbar__progress js-hud-progress"></span>
-    <div class="statusbar__group">
-      <span class="statusbar__branch">⎇ main</span>
-      <span class="js-hud-section">launch.ts</span>
-    </div>
-    <div class="statusbar__group">
-      <span class="statusbar__opt"><span class="js-velocity">0</span> km/h</span>
-      <span><span class="js-hud-dist">000.000</span> / 384.400 km</span>
-      <span class="statusbar__opt">UTF-8</span>
-      <span class="statusbar__ok">● online</span>
-    </div>
-  </div>
-
-  <div id="smooth-wrapper">
-    <div id="smooth-content">
-      <main>
-
-        <!-- ============ 00 · LANÇAMENTO ============ -->
-        <section class="hero" id="launch" data-section="launch.ts">
-          <div class="hero__planet" aria-hidden="true">
-            <div class="planet"></div>
-          </div>
-
-          <div class="hero__inner">
-            <p class="hero__prompt mono">
-              <span class="c-accent">~/curitiba</span> <span class="c-punc">$</span>
-              <span class="js-whoami">whoami</span><span class="caret"></span>
-            </p>
-            <h1 class="hero__title" aria-label="Guilherme Dugonski">
-              <span class="hero__line">Guilherme</span>
-              <span class="hero__line hero__line--soft">Dugonski</span>
-            </h1>
-            <div class="hero__meta">
-              <p class="hero__lead">Desenvolvedor focado em interfaces, automação <br />e experiências web que desafiam a gravidade.</p>
-              <div class="hero__scroll mono">
-                <span>scroll</span>
-                <span class="hero__scroll-line"><span></span></span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ 01 · SOBRE (editor) ============ -->
-        <section class="about" id="about" data-section="about.ts">
-          <div class="editor" aria-label="Perfil em código">
-            <div class="editor__bar">
-              <i></i><i></i><i></i>
-              <span class="editor__tab mono">about.ts</span>
-            </div>
-            <pre class="editor__code"><code><span class="ln"><span class="c-com">// perfil.ts — atualizado a cada missão</span></span><span class="ln"><span class="c-key">const</span> <span class="c-var">guilherme</span> <span class="c-punc">=</span> <span class="c-punc">{</span></span><span class="ln">  <span class="c-prop">idade</span><span class="c-punc">:</span> <span class="c-num">19</span><span class="c-punc">,</span></span><span class="ln">  <span class="c-prop">base</span><span class="c-punc">:</span> <span class="c-str">"Curitiba, BR"</span><span class="c-punc">,</span></span><span class="ln">  <span class="c-prop">foco</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"frontend"</span><span class="c-punc">,</span> <span class="c-str">"automação"</span><span class="c-punc">,</span> <span class="c-str">"motion"</span><span class="c-punc">],</span></span><span class="ln">  <span class="c-prop">stack</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"TypeScript"</span><span class="c-punc">,</span> <span class="c-str">"Python"</span><span class="c-punc">,</span> <span class="c-str">"GSAP"</span><span class="c-punc">],</span></span><span class="ln">  <span class="c-prop">aprendendo</span><span class="c-punc">:</span> <span class="c-key">true</span><span class="c-punc">,</span></span><span class="ln">  <span class="c-prop">status</span><span class="c-punc">:</span> <span class="c-str">"aberto a novas missões"</span><span class="c-punc">,</span></span><span class="ln"><span class="c-punc">};</span></span><span class="ln"> </span><span class="ln"><span class="c-key">export default</span> <span class="c-var">guilherme</span><span class="c-punc">;</span></span></code></pre>
-          </div>
-
-          <div class="about__content">
-            <p class="section-tag mono"><span class="c-com">// 01</span> sobre</p>
-            <p class="about__text">
-              Sou Guilherme, desenvolvedor de 19 anos em Curitiba. Escrevo código como quem
-              traça rotas: com precisão, curiosidade e um pouco de ousadia. Transformo ideias em
-              interfaces vivas, sistemas que resolvem problemas reais e automações que economizam
-              horas.
-            </p>
-            <ul class="about__stats">
-              <li><strong class="js-counter" data-value="19">0</strong><span class="mono">anos</span></li>
-              <li><strong class="js-counter" data-value="10" data-suffix="+">0</strong><span class="mono">repositórios</span></li>
-              <li><strong class="js-counter" data-value="3">0</strong><span class="mono">linguagens</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ============ 02 · SKILLS (constelação) ============ -->
-        <section class="constellation" id="constellation" data-section="skills.json">
-          <div class="constellation__head">
-            <p class="section-tag mono"><span class="c-com">// 02</span> skills</p>
-            <h2 class="display constellation__title">Mapa estelar <em>do stack</em></h2>
-          </div>
-          <div class="constellation__map">
-            <svg class="constellation__svg" viewBox="0 0 1200 700" role="img" aria-label="Constelação de tecnologias">
-              <g class="js-const-lines"></g>
-              <g class="js-const-stars"></g>
-            </svg>
-            <div class="constellation__tooltip mono" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <!-- ============ 03 · PROJETOS (horizontal) ============ -->
-        <section class="missions" id="missions" data-section="projects/">
-          <div class="missions__head">
-            <p class="section-tag mono"><span class="c-com">// 03</span> projetos</p>
-            <div class="missions__progress" aria-hidden="true"><span></span></div>
-            <span class="missions__count mono"><span class="js-mission-index">01</span> / 05</span>
-          </div>
-
-          <div class="missions__track">
-            <div class="missions__intro">
-              <h2 class="display">Diário <em>de bordo</em></h2>
-              <p>Projetos que levei da ideia à órbita. Continue rolando — a nave segue de lado.</p>
-            </div>
-
-            <article class="mission" style="--p1:#60a5fa;--p2:#1e3a8a">
-              <header class="mission__repo mono">
-                <span><span class="c-punc">dugonski /</span> mesa-certa</span>
-                <span class="mission__lang"><i style="--l:#f1e05a"></i>JavaScript</span>
-              </header>
-              <div class="mission__visual"><div class="mission__planet"></div><div class="mission__ring"></div></div>
-              <div class="mission__body">
-                <h3 class="mission__title">Mesa Certa</h3>
-                <p>Protótipo de gerenciamento de mesas e pedidos para restaurantes, conectando o atendimento ao caixa e centralizando as informações.</p>
-                <ul class="mission__tags mono"><li>javascript</li><li>ux</li><li>gestão</li></ul>
-                <div class="mission__cmd mono"><span class="c-accent">$</span> <code>git clone github.com/dugonski/mesa-certa</code><button type="button" class="js-copy" data-cursor="Copiar">copiar</button></div>
-                <a class="mission__link" href="https://github.com/dugonski/mesa-certa" target="_blank" rel="noopener" data-cursor="Abrir">ver repositório ↗</a>
-              </div>
-            </article>
-
-            <article class="mission" style="--p1:#a5b4fc;--p2:#312e81">
-              <header class="mission__repo mono">
-                <span><span class="c-punc">dugonski /</span> architecture-portfolio</span>
-                <span class="mission__lang"><i style="--l:#3178c6"></i>TypeScript</span>
-              </header>
-              <div class="mission__visual"><div class="mission__planet"></div><div class="mission__ring"></div></div>
-              <div class="mission__body">
-                <h3 class="mission__title">Architecture Portfolio</h3>
-                <p>Portfólio imersivo para uma designer de interiores em Curitiba — o PDF tradicional transformado em uma experiência web.</p>
-                <ul class="mission__tags mono"><li>typescript</li><li>motion</li><li>web</li></ul>
-                <div class="mission__cmd mono"><span class="c-accent">$</span> <code>git clone github.com/dugonski/architecture-portfolio</code><button type="button" class="js-copy" data-cursor="Copiar">copiar</button></div>
-                <a class="mission__link" href="https://dugonski.github.io/architecture-portfolio/" target="_blank" rel="noopener" data-cursor="Abrir">ver ao vivo ↗</a>
-              </div>
-            </article>
-
-            <article class="mission" style="--p1:#7dd3fc;--p2:#0c4a6e">
-              <header class="mission__repo mono">
-                <span><span class="c-punc">dugonski /</span> clicker-game</span>
-                <span class="mission__lang"><i style="--l:#3178c6"></i>TypeScript</span>
-              </header>
-              <div class="mission__visual"><div class="mission__planet"></div><div class="mission__ring"></div></div>
-              <div class="mission__body">
-                <h3 class="mission__title">Clicker Game</h3>
-                <p>Jogo incremental com loop de progressão, upgrades e economia balanceada para manter o jogador clicando.</p>
-                <ul class="mission__tags mono"><li>typescript</li><li>game loop</li></ul>
-                <div class="mission__cmd mono"><span class="c-accent">$</span> <code>git clone github.com/dugonski/clicker-game</code><button type="button" class="js-copy" data-cursor="Copiar">copiar</button></div>
-                <a class="mission__link" href="https://github.com/dugonski/clicker-game" target="_blank" rel="noopener" data-cursor="Abrir">ver repositório ↗</a>
-              </div>
-            </article>
-
-            <article class="mission" style="--p1:#93c5fd;--p2:#172554">
-              <header class="mission__repo mono">
-                <span><span class="c-punc">dugonski /</span> encounter-detection</span>
-                <span class="mission__lang"><i style="--l:#3178c6"></i>TypeScript</span>
-              </header>
-              <div class="mission__visual"><div class="mission__planet"></div><div class="mission__ring"></div></div>
-              <div class="mission__body">
-                <h3 class="mission__title">Encounter Detection</h3>
-                <p>Sistema de detecção de encontros: lógica de proximidade e eventos, pensada para ser previsível e testável.</p>
-                <ul class="mission__tags mono"><li>typescript</li><li>algoritmos</li></ul>
-                <div class="mission__cmd mono"><span class="c-accent">$</span> <code>git clone github.com/dugonski/encounter-detection</code><button type="button" class="js-copy" data-cursor="Copiar">copiar</button></div>
-                <a class="mission__link" href="https://github.com/dugonski/encounter-detection" target="_blank" rel="noopener" data-cursor="Abrir">ver repositório ↗</a>
-              </div>
-            </article>
-
-            <article class="mission" style="--p1:#bae6fd;--p2:#1e40af">
-              <header class="mission__repo mono">
-                <span><span class="c-punc">dugonski /</span> horsch-terminal</span>
-                <span class="mission__lang"><i style="--l:#3572a5"></i>Python</span>
-              </header>
-              <div class="mission__visual"><div class="mission__planet"></div><div class="mission__ring"></div></div>
-              <div class="mission__body">
-                <h3 class="mission__title">Horsch Terminal</h3>
-                <p>App de terminal em Python para executar macros de SAP GUI Scripting. Sem .exe, sem dependências — só produtividade.</p>
-                <ul class="mission__tags mono"><li>python</li><li>sap</li><li>automação</li></ul>
-                <div class="mission__cmd mono"><span class="c-accent">$</span> <code>git clone github.com/dugonski/horsch-terminal</code><button type="button" class="js-copy" data-cursor="Copiar">copiar</button></div>
-                <a class="mission__link" href="https://github.com/dugonski/horsch-terminal" target="_blank" rel="noopener" data-cursor="Abrir">ver repositório ↗</a>
-              </div>
-            </article>
-
-            <article class="mission mission--next">
-              <div class="mission__body">
-                <span class="mission__repo mono"><span class="c-com">// TODO</span></span>
-                <h3 class="mission__title">A próxima<br />pode ser sua.</h3>
-                <a class="mission__link" href="#contact" data-scroll-to>git checkout -b nova-missao →</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- ============ 04 · JORNADA (git log) ============ -->
-        <section class="trajectory" id="trajectory" data-section="journey.log">
-          <svg class="trajectory__svg" aria-hidden="true">
-            <path class="trajectory__ghost" />
-            <path id="trajPath" class="trajectory__path" />
-            <g class="js-traj-nodes"></g>
-          </svg>
-          <div class="trajectory__rocket" aria-hidden="true">
-            <svg viewBox="0 0 40 64" width="30" height="48">
-              <path d="M20 2 C30 12 32 28 30 44 L10 44 C8 28 10 12 20 2Z" fill="#dbeafe" />
-              <circle cx="20" cy="22" r="5" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2" />
-              <path d="M10 34 L2 48 L10 46Z M30 34 L38 48 L30 46Z" fill="#3b82f6" />
-              <path class="trajectory__flame" d="M13 46 Q20 66 27 46Z" fill="#7dd3fc" />
-            </svg>
-          </div>
-
-          <div class="trajectory__head">
-            <p class="section-tag mono"><span class="c-com">// 04</span> jornada</p>
-            <h2 class="display">git log <em>--graph</em></h2>
-          </div>
-
-          <ol class="trajectory__list">
-            <li class="checkpoint">
-              <div class="commit__meta mono"><span class="commit__hash">c0ffee1</span><span>2024</span></div>
-              <h3><span class="c-key">init:</span> primeiro commit</h3>
-              <p>Conta no GitHub criada. Começa a curiosidade por como as coisas funcionam por trás da tela.</p>
-            </li>
-            <li class="checkpoint">
-              <div class="commit__meta mono"><span class="commit__hash">a5d2f90</span><span>2024 — 2025</span></div>
-              <h3><span class="c-key">feat:</span> Análise e Desenvolvimento de Sistemas</h3>
-              <p>Fundamentos de lógica, estruturas de dados, banco de dados e engenharia de software.</p>
-            </li>
-            <li class="checkpoint">
-              <div class="commit__meta mono"><span class="commit__hash">7b31e4c</span><span>2025</span></div>
-              <h3><span class="c-key">feat:</span> automação no mundo real</h3>
-              <p>Ferramentas em Python para automatizar rotinas de SAP GUI — menos cliques repetitivos, mais tempo para pensar.</p>
-            </li>
-            <li class="checkpoint">
-              <div class="commit__meta mono"><span class="commit__hash">e91b07d</span><span>2025 — 2026</span></div>
-              <h3><span class="c-key">feat:</span> experiências web imersivas</h3>
-              <p>Portfólios e interfaces com motion design, TypeScript e GSAP — onde código encontra direção de arte.</p>
-            </li>
-            <li class="checkpoint">
-              <div class="commit__meta mono"><span class="commit__hash">HEAD</span><span class="commit__ref">→ main</span></div>
-              <h3><span class="c-key">wip:</span> procurando a próxima missão</h3>
-              <p>Aberto a estágios, freelas e colaborações. Se tem um desafio, eu tenho combustível.</p>
-            </li>
-          </ol>
-        </section>
-
-        <!-- ============ 05 · CONTATO (buraco negro) ============ -->
-        <section class="contact" id="contact" data-section="contact.sh">
-          <div class="contact__stage">
-            <div class="blackhole" aria-hidden="true">
-              <div class="blackhole__disk"></div>
-              <div class="blackhole__core"></div>
-            </div>
-            <div class="contact__content">
-              <p class="section-tag mono"><span class="c-com">// 05</span> contato</p>
-              <h2 class="contact__title display">
-                <span class="contact__line">Vamos criar algo</span>
-                <span class="contact__line"><em>fora deste mundo</em></span>
-              </h2>
-              <div class="terminal mono">
-                <span class="c-accent">$</span>
-                <span class="js-term" data-text='git commit -m "feat: nova colaboração"'></span><span class="caret"></span>
-              </div>
-              <div class="contact__actions">
-                <a class="btn" href="https://github.com/dugonski" target="_blank" rel="noopener" data-magnetic data-cursor="Abrir">
-                  <span class="btn__fill"></span><span class="btn__text">iniciar transmissão ↗</span>
-                </a>
-                <a class="btn btn--ghost" href="https://github.com/dugonski?tab=repositories" target="_blank" rel="noopener" data-magnetic>
-                  <span class="btn__fill"></span><span class="btn__text">ver repositórios</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee__row"><div class="marquee__inner">
-            <span>build</span><i>=&gt;</i><span>ship</span><i>=&gt;</i><span>learn</span><i>=&gt;</i><span>repeat</span><i>{ }</i>
-          </div></div>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="hero__hello px-label"><span class="c-green">&gt;</span> <span class="js-hello">olá, mundo! eu sou</span><span class="caret"></span></p>
+        <h1 class="hero__title">
+          <span class="hero__line">Guilherme</span>
+          <span class="hero__line hero__line--accent">Dugonski</span>
+        </h1>
+        <p class="hero__role">Desenvolvedor de software em Curitiba, BR — construo interfaces, automações e pequenos mundos na web.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#sobre" data-scroll-to>▶ press start</a>
+          <a class="btn btn--ghost" href="https://github.com/dugonski" target="_blank" rel="noopener">github ↗</a>
         </div>
+      </div>
 
-        <footer class="footer mono">
-          <p>© <span class="js-year">2026</span> Guilherme Dugonski</p>
-          <p>html · css · js · gsap</p>
-          <button class="footer__top" type="button" data-magnetic data-scroll-top>voltar ao topo ↑</button>
-        </footer>
+      <div class="hero__art" aria-hidden="true">
+        <span class="hero__planet" data-sprite="planet" data-scale="18"></span>
+        <span class="hero__astro" data-sprite="astronaut" data-scale="13"></span>
+        <span class="twinkle" style="--x:6%;--y:14%" data-sprite="star" data-scale="5"></span>
+        <span class="twinkle" style="--x:84%;--y:8%" data-sprite="star" data-scale="4"></span>
+        <span class="twinkle" style="--x:92%;--y:70%" data-sprite="star" data-scale="6"></span>
+        <span class="twinkle" style="--x:10%;--y:82%" data-sprite="star" data-scale="3"></span>
+      </div>
 
-      </main>
-    </div>
-  </div>
+      <p class="hero__scroll px-label" aria-hidden="true">role ▼</p>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section about" id="sobre">
+      <h2 class="section__title"><span class="section__num">01</span> Sobre</h2>
+
+      <div class="about__grid">
+        <article class="px-box player reveal">
+          <div class="player__avatar"><span data-sprite="astronaut" data-scale="6"></span></div>
+          <div class="player__info">
+            <p class="player__name">Guilherme</p>
+            <dl class="player__stats px-label">
+              <div><dt>lvl</dt><dd>19</dd></div>
+              <div><dt>classe</dt><dd>dev</dd></div>
+              <div><dt>base</dt><dd>curitiba</dd></div>
+            </dl>
+          </div>
+          <ul class="bars">
+            <li><span class="px-label">curiosidade</span><div class="bar"><span style="--v:100%"></span></div></li>
+            <li><span class="px-label">frontend</span><div class="bar"><span style="--v:80%"></span></div></li>
+            <li><span class="px-label">automação</span><div class="bar"><span style="--v:70%"></span></div></li>
+            <li><span class="px-label">café</span><div class="bar bar--warm"><span style="--v:90%"></span></div></li>
+          </ul>
+        </article>
+
+        <article class="px-box dialog reveal">
+          <p class="dialog__who px-label">guilherme diz:</p>
+          <p class="dialog__text js-dialog" data-text="Oi! Sou um desenvolvedor de 19 anos de Curitiba. Gosto de transformar ideias em interfaces vivas, criar automações que poupam horas de trabalho repetitivo e aprender algo novo a cada projeto. Hoje estou focado em frontend com TypeScript e motion design — e aberto a novas missões.">Oi! Sou um desenvolvedor de 19 anos de Curitiba. Gosto de transformar ideias em interfaces vivas, criar automações que poupam horas de trabalho repetitivo e aprender algo novo a cada projeto. Hoje estou focado em frontend com TypeScript e motion design — e aberto a novas missões.</p>
+          <span class="dialog__next" aria-hidden="true">▼</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FERRAMENTAS ============ -->
+    <section class="section tools" id="ferramentas">
+      <h2 class="section__title"><span class="section__num">02</span> Inventário</h2>
+      <p class="section__lead">As ferramentas que levo em cada missão. Passe o mouse (ou toque) em um item.</p>
+
+      <div class="tabs px-label" role="tablist" aria-label="Filtrar ferramentas">
+        <button class="tab is-active" type="button" data-filter="all">todos</button>
+        <button class="tab" type="button" data-filter="lang">linguagens</button>
+        <button class="tab" type="button" data-filter="lib">libs & runtime</button>
+        <button class="tab" type="button" data-filter="tool">ferramentas</button>
+      </div>
+
+      <ul class="inventory js-inventory" aria-label="Ferramentas"></ul>
+
+      <div class="px-box item-info" aria-live="polite">
+        <span class="item-info__icon js-item-icon"></span>
+        <div>
+          <p class="item-info__name js-item-name">Selecione um item</p>
+          <p class="item-info__cat px-label js-item-cat">—</p>
+          <p class="item-info__desc js-item-desc">Cada ferramenta tem uma descrição de como eu a uso no dia a dia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section quests" id="projetos">
+      <h2 class="section__title"><span class="section__num">03</span> Missões</h2>
+      <p class="section__lead">Projetos que levei da ideia à órbita.</p>
+
+      <div class="quests__grid">
+        <article class="px-box quest reveal">
+          <header class="quest__head px-label"><span>missão 01</span><span class="quest__done">✓ completa</span></header>
+          <h3 class="quest__title">Mesa Certa</h3>
+          <p>Protótipo de gerenciamento de mesas e pedidos para restaurantes, conectando o atendimento ao caixa.</p>
+          <div class="quest__stack"><span data-sprite="javascript" data-scale="2"></span><span data-sprite="html" data-scale="2"></span><span data-sprite="css" data-scale="2"></span></div>
+          <a class="quest__link" href="https://github.com/dugonski/mesa-certa" target="_blank" rel="noopener">ver repositório ↗</a>
+        </article>
+
+        <article class="px-box quest reveal">
+          <header class="quest__head px-label"><span>missão 02</span><span class="quest__done">✓ completa</span></header>
+          <h3 class="quest__title">Architecture Portfolio</h3>
+          <p>Portfólio imersivo para uma designer de interiores — o PDF tradicional transformado em experiência web.</p>
+          <div class="quest__stack"><span data-sprite="typescript" data-scale="2"></span><span data-sprite="gsap" data-scale="2"></span></div>
+          <a class="quest__link" href="https://dugonski.github.io/architecture-portfolio/" target="_blank" rel="noopener">ver ao vivo ↗</a>
+        </article>
+
+        <article class="px-box quest reveal">
+          <header class="quest__head px-label"><span>missão 03</span><span class="quest__done">✓ completa</span></header>
+          <h3 class="quest__title">Clicker Game</h3>
+          <p>Jogo incremental com loop de progressão, upgrades e economia balanceada.</p>
+          <div class="quest__stack"><span data-sprite="typescript" data-scale="2"></span></div>
+          <a class="quest__link" href="https://github.com/dugonski/clicker-game" target="_blank" rel="noopener">ver repositório ↗</a>
+        </article>
+
+        <article class="px-box quest reveal">
+          <header class="quest__head px-label"><span>missão 04</span><span class="quest__done">✓ completa</span></header>
+          <h3 class="quest__title">Horsch Terminal</h3>
+          <p>App de terminal em Python para executar macros de SAP GUI Scripting. Sem .exe, sem dependências.</p>
+          <div class="quest__stack"><span data-sprite="python" data-scale="2"></span><span data-sprite="terminal" data-scale="2"></span></div>
+          <a class="quest__link" href="https://github.com/dugonski/horsch-terminal" target="_blank" rel="noopener">ver repositório ↗</a>
+        </article>
+
+        <article class="px-box quest reveal">
+          <header class="quest__head px-label"><span>missão 05</span><span class="quest__done">✓ completa</span></header>
+          <h3 class="quest__title">Encounter Detection</h3>
+          <p>Lógica de proximidade e eventos, pensada para ser previsível e testável.</p>
+          <div class="quest__stack"><span data-sprite="typescript" data-scale="2"></span></div>
+          <a class="quest__link" href="https://github.com/dugonski/encounter-detection" target="_blank" rel="noopener">ver repositório ↗</a>
+        </article>
+
+        <article class="px-box quest quest--next reveal">
+          <header class="quest__head px-label"><span>missão 06</span><span class="quest__lock">bloqueada</span></header>
+          <h3 class="quest__title">???</h3>
+          <p>A próxima missão pode ser a sua. Tem um projeto em mente?</p>
+          <a class="quest__link" href="#contato" data-scroll-to>desbloquear →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact" id="contato">
+      <div class="contact__rocket" aria-hidden="true">
+        <span class="js-rocket" data-sprite="rocket" data-scale="8"></span>
+      </div>
+      <p class="px-label contact__kicker">continue?</p>
+      <h2 class="contact__title">Vamos criar algo juntos</h2>
+      <p class="section__lead">Aberto a estágios, freelas e colaborações. Me chama no GitHub.</p>
+      <div class="hero__actions contact__actions">
+        <a class="btn" href="https://github.com/dugonski" target="_blank" rel="noopener">▶ iniciar transmissão</a>
+        <a class="btn btn--ghost" href="https://github.com/dugonski?tab=repositories" target="_blank" rel="noopener">ver repositórios</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer px-label">
+    <span>© <span class="js-year">2026</span> guilherme dugonski</span>
+    <span class="footer__made">feito com <span data-sprite="heart" data-scale="2"></span> html, css, js & gsap</span>
+    <a href="#top" data-scroll-to>voltar ao topo ▲</a>
+  </footer>
 
   <script src="assets/vendor/gsap/gsap.min.js"></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/gsap/ScrollSmoother.min.js"></script>
-  <script src="assets/vendor/gsap/SplitText.min.js"></script>
-  <script src="assets/vendor/gsap/ScrambleTextPlugin.min.js"></script>
-  <script src="assets/vendor/gsap/TextPlugin.min.js"></script>
-  <script src="assets/vendor/gsap/DrawSVGPlugin.min.js"></script>
-  <script src="assets/vendor/gsap/MotionPathPlugin.min.js"></script>
-  <script src="assets/vendor/gsap/CustomEase.min.js"></script>
-  <script src="assets/vendor/gsap/Observer.min.js"></script>
   <script src="assets/vendor/gsap/ScrollToPlugin.min.js"></script>
-  <script src="assets/js/core.js"></script>
-  <script src="assets/js/starfield.js"></script>
-  <script src="assets/js/scenes/hero.js"></script>
-  <script src="assets/js/scenes/about.js"></script>
-  <script src="assets/js/scenes/constellation.js"></script>
-  <script src="assets/js/scenes/missions.js"></script>
-  <script src="assets/js/scenes/trajectory.js"></script>
-  <script src="assets/js/scenes/contact.js"></script>
+  <script src="assets/vendor/gsap/TextPlugin.min.js"></script>
+  <script src="assets/vendor/gsap/Flip.min.js"></script>
+  <script src="assets/js/sprites.js"></script>
+  <script src="assets/js/pixel.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
