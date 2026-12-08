@@ -34,7 +34,6 @@
   ];
 
   const screen = q(".js-screen");
-  const state = q(".js-state");
   const skipBtn = q(".js-skip");
 
   /* ---------- Controle de tempo (com "pular") ---------- */
@@ -126,11 +125,6 @@
   const clear = async () => {
     await tween(screen.children, { opacity: 0, y: -12, duration: 0.35, stagger: 0.015, ease: "power2.in" });
     screen.innerHTML = "";
-  };
-
-  const setState = (text, ok = false) => {
-    state.textContent = text;
-    state.classList.toggle("is-ok", ok);
   };
 
   /* ---------- Blocos visuais ---------- */
@@ -241,8 +235,7 @@
   };
 
   const run = async () => {
-    setState("executando");
-    gsap.from(".term", { y: 40, opacity: 0, scale: 0.97, duration: fast ? 0 : 1, ease: "power3.out" });
+    gsap.from(".term", { opacity: 0, duration: fast ? 0 : 0.8, ease: "power2.out" });
     await wait(700);
 
     line(`<span class="c-dim">${lastLogin()}</span>`);
@@ -280,16 +273,8 @@
     await wait(250);
     line(promptHTML("~/portfolio", true)).appendChild(cursor());
 
-    setState("pronto", true);
     skipBtn.classList.add("is-hidden");
   };
-
-  /* ---------- Barra de status ---------- */
-
-  const clock = q(".js-clock");
-  const tick = () => { clock.textContent = new Date().toTimeString().slice(0, 5); };
-  tick();
-  setInterval(tick, 10000);
 
   // tamanho em colunas×linhas, como um terminal de verdade
   const size = q(".js-size");

@@ -10,7 +10,7 @@ Portfólio de desenvolvedor de **Guilherme Dugonski** — a jornada do código, 
 
 | Tela | O que acontece |
 |------|----------------|
-| Terminal | Um terminal azul-escuro digita `git clone` (com barra de progresso), `npm run intro`, limpa a tela e escreve o nome em destaque, seguido de uma ficha no estilo neofetch. Barra de status estilo tmux com relógio. `Esc` pula a animação. |
+| Terminal | Um terminal azul-escuro digita `git clone` (com barra de progresso), `npm run intro`, limpa a tela e escreve o nome em destaque, seguido de uma ficha no estilo neofetch. Ocupa a tela inteira. `Esc` pula a animação. |
 
 ## Stack
 
